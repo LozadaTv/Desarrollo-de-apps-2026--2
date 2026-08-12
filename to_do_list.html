@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>To Do List</title>
+</head>
+<body>
+	<p>Tarea: <input id="nuevaTarea" type="text"> <button type="button" onclick="agregarTarea()">Agregar</button></p>
+
+	<p>Mis tareas:</p>
+	<p>Total tareas = <span id="totalTareas">0</span></p>
+	<ul id="listaTareas"></ul>
+
+	<script>
+		function agregarTarea() {
+			const input = document.getElementById('nuevaTarea');
+			const texto = input.value.trim();
+
+			if (texto === '') {
+				return;
+			}
+
+			const lista = document.getElementById('listaTareas');
+			const item = document.createElement('li');
+			item.textContent = texto;
+			lista.appendChild(item);
+
+			const totalTareas = document.getElementById('totalTareas');
+			totalTareas.textContent = lista.children.length;
+
+			input.value = '';
+			input.focus();
+		}
+	</script>
+</body>
+</html>
