@@ -1,0 +1,36 @@
+<main>
+  <h1>{{ title }}</h1>
+
+  <p>Total tareas = {{ totalTodos }}</p>
+
+  <form (ngSubmit)="addTodo()">
+    <input
+      id="todo-input"
+      name="todoInput"
+      type="text"
+      placeholder="Escribe una tarea"
+      [(ngModel)]="newTodo"
+    />
+    <button type="submit">Agregar</button>
+  </form>
+
+  <button type="button" (click)="clearCompleted()" [disabled]="completedTodos === 0">
+    Limpiar completadas
+  </button>
+
+  @if (todos.length > 0) {
+    <ul>
+      @for (todo of todos; track todo.id) {
+        <li>
+          <label>
+            <input type="checkbox" [checked]="todo.completed" (change)="toggleTodo(todo)" />
+            <span [style.textDecoration]="todo.completed ? 'line-through' : 'none'">{{ todo.text }}</span>
+          </label>
+          <button type="button" (click)="removeTodo(todo.id)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>No hay tareas.</p>
+  }
+</main>
