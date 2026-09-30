@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Galería</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Galería</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="gallery-grid">
+    @for (photo of photoService.photos(); track photo.id) {
+      <ion-card>
+        <ion-img [src]="photo.dataUrl" alt="Fotografía guardada"></ion-img>
+        <ion-button fill="clear" color="danger" expand="block" (click)="photoService.deletePhoto(photo.id)">
+          Eliminar
+        </ion-button>
+      </ion-card>
+    } @empty {
+      <p class="empty-gallery">Todavía no hay fotografías guardadas.</p>
+    }
+  </div>
+</ion-content>

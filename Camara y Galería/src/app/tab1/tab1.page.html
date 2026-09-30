@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Cámara</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="camera-screen">
+    <div class="camera-status-bar">
+      <span class="status-dot"></span>
+      <span>FOTO</span>
+      <span>{{ photoService.photos().length }} guardadas</span>
+    </div>
+
+    <div class="camera-options">
+      <span>
+        <strong>Alta definición</strong>
+        <small>{{ isHighDef() ? '1920 px · 95%' : '800 px · 60%' }}</small>
+      </span>
+      <ion-toggle
+        [checked]="isHighDef()"
+        aria-label="Activar alta definición"
+        (ionChange)="toggleHighDefinition($event.detail.checked)"
+      ></ion-toggle>
+    </div>
+
+    <div class="viewfinder" aria-label="Visor de cámara">
+      <video #video autoplay playsinline muted></video>
+      <span class="corner corner-top-left"></span>
+      <span class="corner corner-top-right"></span>
+      <span class="corner corner-bottom-left"></span>
+      <span class="corner corner-bottom-right"></span>
+      <div class="focus-mark"></div>
+      @if (cameraError) {
+        <p class="camera-error">{{ cameraError }}</p>
+      } @else {
+        <p>{{ savingPhoto ? 'Guardando fotografía...' : 'Apunta y captura' }}</p>
+      }
+    </div>
+
+    <div class="camera-controls">
+      <ion-button class="gallery-control" fill="clear" routerLink="/tabs/tab2" aria-label="Abrir galería">
+        <span class="gallery-count">{{ photoService.photos().length }}</span>
+        <span>Galería</span>
+      </ion-button>
+
+      <label class="import-control" aria-label="Importar una fotografía">
+        <span class="import-icon">+</span>
+        <span>Importar</span>
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      </label>
+
+      <button
+        class="shutter-button"
+        type="button"
+        [class.is-saving]="savingPhoto"
+        [disabled]="savingPhoto"
+        aria-label="Tomar fotografía"
+        (click)="onShutterClick()"
+      >
+        <span class="shutter-ring">
+          <ion-icon name="camera" aria-hidden="true"></ion-icon>
+        </span>
+      </button>
+
+      <span class="camera-mode">AUTO</span>
+    </div>
+  </div>
+</ion-content>
